@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8081}
+spring:
+  application.name: order-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/orderflow_orders}
+    username: ${SPRING_DATASOURCE_USERNAME:orderflow}
+    password: ${SPRING_DATASOURCE_PASSWORD:orderflow}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  flyway.enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer.value-serializer: org.apache.kafka.common.serialization.StringSerializer
+management.endpoints.web.exposure.include: health,info,metrics,prometheus
+orderflow.topics.order-events: order.events.v1
+orderflow.topics.inventory-events: inventory.events.v1
